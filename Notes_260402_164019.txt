@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Undian Berhadiah</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, orange, red);
+      color: white;
+      padding: 50px;
+    }
+
+    .box {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: orange;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkorange;
+    }
+
+    #hasil {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎉 Promo Spesial!</h1>
+
+<div class="box">
+  <h2>Menangkan Mobil Impian 🚗</h2>
+  <p>Klik tombol di bawah untuk mencoba keberuntunganmu!</p>
+
+  <button onclick="spin()">🎯 Mulai Undian</button>
+
+  <div id="hasil"></div>
+</div>
+
+<script>
+function spin() {
+  let hasil = document.getElementById("hasil");
+  hasil.innerHTML = "⏳ Mengundi...";
+
+  setTimeout(() => {
+    let random = Math.random();
+
+    if (random > 0.8) {
+      hasil.innerHTML = "🚗 SELAMAT! Kamu menang mobil!";
+    } else if (random > 0.5) {
+      hasil.innerHTML = "🎁 Kamu dapat hadiah kecil!";
+    } else {
+      hasil.innerHTML = "😢 Belum beruntung, coba lagi!";
+    }
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
